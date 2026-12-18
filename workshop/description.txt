@@ -1,0 +1,36 @@
+[h1]Asur Unity[/h1]
+The princes of Ulthuan stand together. Every High Elf faction can now build the unique buildings that were locked to a single legendary lord, and Imrik's dragons answer the call of any Asur commander.
+
+[h2]Shared unique buildings[/h2]
+[list]
+[*][b]Aesanar Camp[/b] (Nagarythe): Shadow Warriors and Shadow-walkers
+[*][b]World Root Entrance[/b] (Avelorn): Dryads, Tree Kin and other forest spirits. Only in regions with a World Root slot.
+[*][b]Handmaidens' Gallery[/b] (Avelorn): Alarielle's version replaces the generic Handmaidens for all High Elves
+[*][b]Mistwalkers' Sanctum, Keep and Citadel[/b] (Yvresse): Eltharion's Mistwalkers
+[/list]
+
+[h2]Imrik's dragons as Regiments of Renown[/h2]
+The five legendary dragons Imrik faces when taming are available to all High Elf factions as Regiments of Renown, one of each, at vanilla costs:
+[list]
+[*]Sun Dragon: lord rank 30
+[*]Forest Dragon: lord rank 35
+[*]Moon Dragon: lord rank 40
+[*]Star Dragon: lord rank 45
+[*]Black Dragon: lord rank 50
+[/list]
+Imrik's own dragon taming is unchanged.
+
+[h2]Requirements[/h2]
+[list]
+[*]Total War: WARHAMMER II content (for Imrik and Alith Anar): the dragons and the Aesanar Camp
+[*][b]The Queen & The Crone[/b]: World Root Entrance and Handmaidens' Gallery
+[*][b]The Warden & The Paunch[/b]: Mistwalkers' buildings
+[/list]
+Anything you don't own simply stays locked. The mod uses the game's normal ownership checks.
+
+[h2]Compatibility[/h2]
+[list]
+[*]Adds new rows only. No vanilla rows are overwritten.
+[*]Battle stats come from the existing dragon units, so overhauls that change them (e.g. SFO) apply automatically. Campaign costs are vanilla.
+[*]Recommended: start a new campaign. Leave the mod enabled for the whole campaign once you start one with it.
+[/list]

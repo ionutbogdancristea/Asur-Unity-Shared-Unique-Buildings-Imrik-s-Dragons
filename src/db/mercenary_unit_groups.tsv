@@ -1,0 +1,6 @@
+chance_to_replenish	key	max_count	unit_record	use_partial_replenishment	max_replenish_per_turn	ui_order
+100.0	asur_unity_hef_mon_sun_dragon_imrik_ror	1	asur_unity_hef_mon_sun_dragon_imrik_ror	true	0.1	0
+100.0	asur_unity_hef_mon_forest_dragon_imrik_ror	1	asur_unity_hef_mon_forest_dragon_imrik_ror	true	0.1	0
+100.0	asur_unity_hef_mon_moon_dragon_imrik_ror	1	asur_unity_hef_mon_moon_dragon_imrik_ror	true	0.1	0
+100.0	asur_unity_hef_mon_star_dragon_imrik_ror	1	asur_unity_hef_mon_star_dragon_imrik_ror	true	0.1	0
+100.0	asur_unity_hef_mon_black_dragon_imrik_ror	1	asur_unity_hef_mon_black_dragon_imrik_ror	true	0.1	0

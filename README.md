@@ -2,9 +2,47 @@
 
 A Total War: WARHAMMER III mod for the High Elves. Every High Elf faction can build the unique buildings that were locked to a single legendary lord, and Imrik's five dragons become Regiments of Renown.
 
-- **Pack:** `asur_unity.pack`
-- **Thumbnail:** `asur_unity.png`
-- **Category:** Campaign
+- **Pack:** `asur_unity.pack` (built from this repo)
+- **Thumbnail:** `workshop/asur_unity.png`
+- **Workshop category:** Campaign
+
+---
+
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| `src/db/<table>.tsv` | One TSV per DB table, one row per line. Edit these to change the mod's data. |
+| `src/text/asur_unity.loc.tsv` | Building names (key, text, tooltip). |
+| `src/script/asur_unity.lua` | Campaign script that puts the dragons into the Regiments of Renown pool. |
+| `tools/tables.py` | Binary layout (version + columns) of every table, from the RPFM WH3 schema. |
+| `tools/build.py` | Builds the pack from `src/`. |
+| `tools/pack_writer.py` | Minimal PFH5 pack writer (DB tables, loc, scripts). |
+| `workshop/` | Steam Workshop description (BBCode) and thumbnail. |
+| `build/` | The generated pack (not committed). |
+
+## Building
+
+Needs Python 3 and `make` (on Windows: Git Bash with make, or run the Python command directly).
+
+```
+make            # build/asur_unity.pack
+make install    # build, then copy the pack + thumbnail into the game's data folder
+make clean      # delete build/
+```
+
+Without make: `python tools/build.py`.
+
+If your Python command is `python3`, use `make PYTHON=python3`. If your Steam library isn't in the default place, use `make install DATA_DIR="D:/SteamLibrary/steamapps/common/Total War WARHAMMER III/data"`.
+
+Builds are deterministic: unchanged sources give a byte-identical pack, so git only shows real changes.
+
+### Editing the TSVs
+
+- Open them in Excel, Google Sheets (import with **Tab** as separator) or VS Code with the Rainbow CSV extension. Save as tab-separated, UTF-8.
+- Column names and order must match `tools/tables.py`; the build stops with a clear message if they don't.
+- Booleans are `true` / `false`. An empty cell is an empty string (or "not set" for optional columns).
+- After a game patch, open the built pack in RPFM and run Diagnostics. If a table's version changed, update its entry in `tools/tables.py` (the RPFM schema has the new layout) and add/remove the matching TSV column.
 
 ---
 
@@ -37,7 +75,7 @@ Imrik's own dragon taming is unchanged.
 
 ## Requirements
 
-- Total War: WARHAMMER II content (for Imrik and Alith Anar): needed for the dragons and the Aesanar Camp
+- Total War: WARHAMMER II content (for Imrik and Alith Anar): the dragons and the Aesanar Camp
 - **The Queen & The Crone**: World Root Entrance, Handmaidens' Gallery
 - **The Warden & The Paunch**: Mistwalkers' buildings
 
@@ -53,11 +91,11 @@ Content you don't own stays locked through the game's normal ownership checks.
 
 ## How it works
 
-### Buildings
+### Buildings (`src/db/building_culture_variants.tsv`)
 
 A faction-unique building can only be built by factions that have a matching row in `building_culture_variants`. In vanilla, these rows name a specific faction. The mod adds copies of them with the **culture, subculture and faction left blank**, so every faction can build the building.
 
-Generic Handmaidens are disabled culture-wide with a `Disables = true` row, so Alarielle's version replaces them rather than appearing alongside them.
+The generic Handmaidens are disabled culture-wide with a `disables = true` row (overriding vanilla's culture row), so Alarielle's version replaces them rather than appearing alongside them.
 
 ### Dragons
 
@@ -65,44 +103,40 @@ The mod adds five new units, `asur_unity_hef_mon_<colour>_dragon_imrik_ror`. Eac
 
 | Table | Purpose |
 |---|---|
-| `main_units` | New unit rows copied from vanilla boss rows. `is_renown = true`, `multiplayer_cap = 0`, `in_encyclopedia = false` |
+| `main_units` | New unit rows copied from the vanilla boss rows. `is_renown = true`, `multiplayer_cap = 0`, `in_encyclopedia = false` |
 | `mercenary_unit_groups` | One group per dragon, max 1 |
 | `mercenary_pool_to_groups_junctions` | Adds the groups to `wh2_main_hef_units_of_renown_pool` (High Elf subculture) |
 | `campaign_mercenary_unit_character_level_restrictions` | Lord rank needed to unlock each dragon |
 | `units_to_exclusive_faction_permissions` | Allows the six High Elf faction keys |
 | `units_to_groupings_military_permissions` | Adds the dragons to `wh2_main_hef` and `wh2_main_hef_imrik` |
-| `script/campaign/mod/asur_unity.lua` | On the first tick, adds each dragon to the `renown` pool for each High Elf faction. Runs once per campaign (saved value `asur_unity_dragon_rors_added`). |
+| `src/script/asur_unity.lua` | On the first tick, adds each dragon to the `renown` pool for each High Elf faction. Runs once per campaign (saved value `asur_unity_dragon_rors_added`). |
 
 The script is required: the database rows alone don't make the dragons appear in the Regiments of Renown panel.
 
+The dragons show a brown badge instead of the purple one Imrik's regular dragons have. That comes from the boss battle units, not from a flag, and is purely cosmetic.
+
 ---
 
-## Editing
+## Pitfalls
 
-1. Open `asur_unity.pack` in **RPFM**, with Warhammer 3 selected, the schemas updated and the dependencies cache generated.
-2. Make your changes.
-3. Run **Diagnostics** (▶). It should show **0 errors**. The "no reference column found" warnings come from the missing Assembly Kit and are harmless.
-4. Save with **Save Pack For Release…**
-
-### Pitfalls
-
-- **Pack type must be `Mod`.** A `Movie` pack is loaded automatically and never appears in the launcher's mod list. Check with right-click → *Change PackFile Type*.
+- **Pack type must be `Mod`.** A `Movie` pack is loaded automatically and never appears in the launcher's mod list. (`tools/pack_writer.py` always writes type Mod.)
 - **Don't add banned tables.** For example, adding `main_unit_ownership_content_pack_junctions` makes the game crash on startup. RPFM flags these in Diagnostics.
 - **`unit_variants.unit` points to a battle unit** (`land_units`), not a `main_units` key. Wrong keys there crash the game on startup.
-- **Invalid references crash on startup.** Always clear Diagnostics errors before testing.
+- **Invalid references crash on startup.** Always open the built pack in RPFM and clear Diagnostics errors before testing. The "no reference column found" warnings come from the missing Assembly Kit and are harmless.
+- **Table files must never be named `data__`**, or they replace the whole vanilla table. Here every table file is `!asur_unity`.
 
 ---
 
 ## Deploying
 
-1. Copy the `.pack` **and** its thumbnail into the game's data folder:
+1. Build, then copy the `.pack` **and** its thumbnail into the game's data folder (`make install` does both):
    ```
    steamapps\common\Total War WARHAMMER III\data\
        asur_unity.pack
        asur_unity.png
    ```
 2. Open the **CA launcher**, find the mod and click **Upload**. Pick the category (Campaign).
-3. On the Workshop page, set the title and the full description (**Edit title & description**), add screenshots, and set the visibility.
+3. On the Workshop page, set the title (*Asur Unity: Shared Unique Buildings & Imrik's Dragons*) and paste `workshop/description.txt` with **Edit title & description**. Set the visibility.
 4. To test, subscribe, **delete the local copies from `data`**, and start a new campaign.
 
 Updates use the same steps: replace the files in `data`, then click **Upload** again. The launcher updates the existing Workshop item.
